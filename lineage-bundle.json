@@ -1,0 +1,37 @@
+{
+  "eventType": "COMPLETE",
+  "eventTime": "2026-08-13T00:00:00Z",
+  "run": {
+    "runId": "bootstrap-career-observability",
+    "facets": {
+      "career.flowprint": {
+        "traceId": "bootstrap-career-observability"
+      }
+    }
+  },
+  "job": {
+    "namespace": "career.modules",
+    "name": "career-observability"
+  },
+  "inputs": [
+    {
+      "namespace": "career",
+      "name": "requirements-v2"
+    }
+  ],
+  "outputs": [
+    {
+      "namespace": "career.modules",
+      "name": "timeseries-aggregate"
+    },
+    {
+      "namespace": "career.modules",
+      "name": "anomaly-drift"
+    },
+    {
+      "namespace": "career.modules",
+      "name": "kpi-report"
+    }
+  ],
+  "producer": "https://github.com/ndndndn1/career-observability"
+}
