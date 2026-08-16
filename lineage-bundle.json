@@ -2,36 +2,36 @@
   "eventType": "COMPLETE",
   "eventTime": "2026-08-13T00:00:00Z",
   "run": {
-    "runId": "bootstrap-career-observability",
+    "runId": "bootstrap-flow-observability",
     "facets": {
-      "career.flowprint": {
-        "traceId": "bootstrap-career-observability"
+      "flow.flowprint": {
+        "traceId": "bootstrap-flow-observability"
       }
     }
   },
   "job": {
-    "namespace": "career.modules",
-    "name": "career-observability"
+    "namespace": "flow.modules",
+    "name": "flow-observability"
   },
   "inputs": [
     {
-      "namespace": "career",
-      "name": "requirements-v2"
+      "namespace": "flow",
+      "name": "workflow-input"
     }
   ],
   "outputs": [
     {
-      "namespace": "career.modules",
+      "namespace": "flow.modules",
       "name": "timeseries-aggregate"
     },
     {
-      "namespace": "career.modules",
+      "namespace": "flow.modules",
       "name": "anomaly-drift"
     },
     {
-      "namespace": "career.modules",
+      "namespace": "flow.modules",
       "name": "kpi-report"
     }
   ],
-  "producer": "https://github.com/ndndndn1/career-observability"
+  "producer": "https://github.com/ndndndn1/flow-observability"
 }

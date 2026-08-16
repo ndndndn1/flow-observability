@@ -1,0 +1,183 @@
+{
+  "schema_version": "1.1.0",
+  "package_version": "0.2.0",
+  "repository": "flow-observability",
+  "modules": [
+    {
+      "id": "timeseries-aggregate",
+      "module_ref": "flow-observability/timeseries-aggregate@0.2.0",
+      "version": "0.2.0",
+      "schema_version": "1.1.0",
+      "entrypoint": "POST /v1/run",
+      "input_ports": {
+        "type": "object",
+        "properties": {
+          "points": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "value": {
+                  "type": "number"
+                },
+                "timestamp": {}
+              },
+              "additionalProperties": true
+            }
+          }
+        },
+        "additionalProperties": true
+      },
+      "output_ports": {
+        "type": "object",
+        "properties": {
+          "count": {
+            "type": "integer"
+          },
+          "min": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "max": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "mean": {
+            "type": [
+              "number",
+              "null"
+            ]
+          }
+        },
+        "additionalProperties": true,
+        "required": [
+          "count",
+          "min",
+          "max",
+          "mean"
+        ]
+      },
+      "schema_hash": "sha256:60fcf3387e590876fc5d83d0c53a5dbbdbd5ff2cd3b9dbe877525a6f0cdcd95f"
+    },
+    {
+      "id": "anomaly-drift",
+      "module_ref": "flow-observability/anomaly-drift@0.2.0",
+      "version": "0.2.0",
+      "schema_version": "1.1.0",
+      "entrypoint": "POST /v1/run",
+      "input_ports": {
+        "type": "object",
+        "properties": {
+          "baseline": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            }
+          },
+          "current": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            }
+          },
+          "z_threshold": {
+            "type": "number"
+          }
+        },
+        "additionalProperties": true
+      },
+      "output_ports": {
+        "type": "object",
+        "properties": {
+          "baseline_mean": {
+            "type": "number"
+          },
+          "mean_drift": {
+            "type": "number"
+          },
+          "anomaly_indexes": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            }
+          }
+        },
+        "additionalProperties": true,
+        "required": [
+          "baseline_mean",
+          "mean_drift",
+          "anomaly_indexes"
+        ]
+      },
+      "schema_hash": "sha256:dd72fed10134447199384f7c96949e343fdbcc0b85fb26662d7007bbf16e29ba"
+    },
+    {
+      "id": "kpi-report",
+      "module_ref": "flow-observability/kpi-report@0.2.0",
+      "version": "0.2.0",
+      "schema_version": "1.1.0",
+      "entrypoint": "POST /v1/run",
+      "input_ports": {
+        "type": "object",
+        "properties": {
+          "metrics": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "actual": {
+                  "type": "number"
+                },
+                "target": {
+                  "type": "number"
+                }
+              },
+              "additionalProperties": true
+            }
+          }
+        },
+        "additionalProperties": true
+      },
+      "output_ports": {
+        "type": "object",
+        "properties": {
+          "metrics": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "attainment": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "met": {
+                  "type": "boolean"
+                }
+              },
+              "additionalProperties": true,
+              "required": [
+                "attainment",
+                "met"
+              ]
+            }
+          },
+          "met_count": {
+            "type": "integer"
+          }
+        },
+        "additionalProperties": true,
+        "required": [
+          "metrics",
+          "met_count"
+        ]
+      },
+      "schema_hash": "sha256:fcfa046cafe0df59411f9b8c88a088a1acb8cbeeecac21201e6b0e62c530c05a"
+    }
+  ]
+}
